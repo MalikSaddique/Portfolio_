@@ -2,14 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  Menu,
-  X,
-  Sun,
-  Moon,
-  Download,
-  ChevronDown,
-} from "lucide-react";
+import { Menu, X, Sun, Moon, Download, ChevronDown } from "lucide-react";
 import { personalInfo, navLinks, projects } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 import { useTheme } from "@/context/ThemeContext";
@@ -83,7 +76,7 @@ export default function Navbar() {
           "fixed left-0 right-0 top-0 z-50 transition-all duration-500",
           scrolled
             ? "border-b border-white/10 bg-surface-glass shadow-lg backdrop-blur-xl"
-            : "bg-transparent"
+            : "bg-transparent",
         )}
       >
         <nav
@@ -189,7 +182,7 @@ export default function Navbar() {
                             Certifications
                           </a>
                           <a
-                            href="/resume/Muhammad_Siddique_Resume.pdf"
+                            href="/resume/Muhammad-Siddique-Resume.pdf"
                             download
                             className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:bg-white/5 hover:text-accent-cyan"
                           >
@@ -251,7 +244,7 @@ export default function Navbar() {
             </motion.button>
 
             <a
-              href="/resume/Muhammad_Siddique_Resume.pdf"
+              href="/resume/Muhammad-Siddique-Resume.pdf"
               download
               className="btn-primary hidden !px-4 !py-2 text-sm md:inline-flex"
             >
@@ -297,7 +290,7 @@ export default function Navbar() {
                 </motion.a>
               ))}
               <motion.a
-                href="/resume/Muhammad_Siddique_Resume.pdf"
+                href="/resume/Muhammad-Siddique-Resume.pdf"
                 download
                 custom={navLinks.length}
                 variants={navItemVariants}

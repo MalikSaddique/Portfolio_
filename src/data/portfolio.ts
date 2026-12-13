@@ -6,22 +6,25 @@ export const personalInfo = {
   email: "maliksaddique139@gmail.com",
   github: "https://github.com/MalikSaddique",
   linkedin: "https://www.linkedin.com/in/muhammad-siddique-119860228",
+  upwork: "https://www.upwork.com/freelancers/~018b29778654c01ced",
   heroTagline:
-    "Backend-focused engineer building high-performance APIs, real-time systems, and containerized deployments with Go, React, and Kubernetes.",
+    "Backend & cloud engineer building production Go APIs, real-time systems, and VoIP automation, shipped with Docker, Kubernetes, and CI/CD.",
   objective:
-    "Software Engineer with hands-on experience in backend development, system integration, and application optimization using Golang, C++, and modern development practices. Skilled in API development, multi-threading, socket programming (WebSockets), database management, and containerized deployment. Adept at collaborating with cross-functional teams, preparing technical documentation, and delivering reliable, high-performance software solutions.",
+    "Backend & Cloud Developer with hands-on experience building production APIs in Golang and deploying them with Docker, Kubernetes and CI/CD pipelines. Built a real-time gold tracking platform and a FreeSWITCH/SIP-based call automation platform, and designed Kubernetes deployments for an email verification system. Experienced with Redis, MongoDB, PostgreSQL, WebSockets and message queues. Adept at collaborating with cross-functional teams, preparing technical documentation, and delivering reliable, high-performance software solutions.",
+  aboutTech: ["Go", "Next.js", "Docker", "Kubernetes", "AWS", "PostgreSQL"],
   typewriterRoles: [
     "Backend Engineer",
+    "Cloud Developer",
     "Full-Stack Developer",
     "DevOps Engineer",
   ],
 };
 
 export const stats = [
-  { label: "Years Experience", value: 1.5, suffix: "+" },
+  { label: "Years Experience", value: 2, suffix: "+" },
   { label: "Projects Completed", value: 6, suffix: "+" },
-  { label: "Certifications", value: 4, suffix: "+" },
-  { label: "Tech Stack", value: 0, suffix: "", text: "Go / React / K8s / AWS" },
+  { label: "Certs & Awards", value: 4, suffix: "" },
+  { label: "Core Stack", value: 0, suffix: "", text: "Go · Next.js · K8s · AWS" },
 ];
 
 export const skills = [
@@ -32,16 +35,21 @@ export const skills = [
     proficiency: 90,
   },
   {
+    category: "Backend",
+    icon: "backend",
+    items: ["Node.js", "REST APIs", "WebSockets", "GraphQL"],
+    proficiency: 90,
+  },
+  {
     category: "Frontend",
     icon: "layout",
     items: [
       "React.js",
-      "React Hooks",
-      "State Management",
+      "Next.js",
       "REST API Integration",
       "Responsive UI Design",
     ],
-    proficiency: 85,
+    proficiency: 82,
   },
   {
     category: "Databases",
@@ -50,10 +58,29 @@ export const skills = [
     proficiency: 88,
   },
   {
-    category: "DevOps & Deployment",
+    category: "DevOps & Cloud",
     icon: "server",
-    items: ["Docker", "Kubernetes", "CI/CD Pipelines", "Ubuntu Linux"],
+    items: [
+      "Docker",
+      "Kubernetes",
+      "AWS",
+      "GitHub Actions",
+      "CI/CD Pipelines",
+      "Ubuntu Linux",
+    ],
     proficiency: 87,
+  },
+  {
+    category: "Messaging & Monitoring",
+    icon: "monitoring",
+    items: ["Kafka", "NSQ", "Grafana"],
+    proficiency: 80,
+  },
+  {
+    category: "VoIP & Telephony",
+    icon: "voip",
+    items: ["FreeSWITCH", "SIP Trunking", "Call Routing"],
+    proficiency: 82,
   },
   {
     category: "Testing & QA",
@@ -74,6 +101,17 @@ export const skills = [
     proficiency: 92,
   },
   {
+    category: "Project Management",
+    icon: "project",
+    items: [
+      "Requirement Gathering",
+      "Sprint Planning",
+      "Task Breakdown",
+      "Documentation",
+    ],
+    proficiency: 80,
+  },
+  {
     category: "Tools & Collaboration",
     icon: "tools",
     items: [
@@ -87,33 +125,22 @@ export const skills = [
     ],
     proficiency: 85,
   },
-  {
-    category: "Project Management",
-    icon: "project",
-    items: [
-      "Requirement Gathering",
-      "Sprint Planning",
-      "Task Breakdown",
-      "Documentation",
-    ],
-    proficiency: 80,
-  },
 ];
 
 export const experience = [
   {
     id: "capregsoft",
     role: "Backend Developer / Technical Officer",
-    company: "Capregsoft",
+    company: "Capregsoft Pvt Ltd",
     period: "Feb 2025 – Present",
     icon: "backend",
     highlights: [
-      "Developed and maintained RESTful APIs using Golang, ensuring high performance and scalability for production-level services.",
-      "Led backend and frontend development of OroTracker.com, a real-time gold tracking platform — database management, API logic, secure endpoints.",
-      "Built Skylink, a full-stack lead automation platform with FreeSWITCH/SIP-based real-time call handling.",
-      "Conducted manual and API testing using Postman; created test cases and reported bugs.",
-      "Collaborated via GitHub (branches, issues, pull requests).",
-      "Deployed applications on Kubernetes, managing containerized services for seamless scaling and availability.",
+      "Developed and maintained production RESTful APIs in Golang, with WebSockets for real-time features.",
+      "Led backend and frontend development of OroTracker.com, a real-time gold tracking platform, covering database design, API logic and secure endpoints.",
+      "Led development of Skylink, a full-stack lead automation platform with FreeSWITCH/SIP call handling.",
+      "Led MailAvail, an email verification platform, and developed its backend, Kubernetes manifests and CI/CD pipeline.",
+      "Deployed containerized services with Docker and Kubernetes, and automated releases with CI/CD pipelines.",
+      "Tested APIs with Postman and collaborated through GitHub using branches, issues and pull requests.",
     ],
   },
   {
@@ -123,11 +150,9 @@ export const experience = [
     period: "Nov 2024 – Jan 2025",
     icon: "network",
     highlights: [
-      "Performed system troubleshooting and configured Sophos Firewall.",
-      "Managed and configured IT systems, installed new hardware/software.",
-      "Created and managed Zoom meeting links for online collaboration.",
-      "Installed, maintained, and upgraded systems for smooth IT operations.",
-      "Documented IT processes, configurations, and troubleshooting steps.",
+      "Troubleshot system and network issues and configured a Sophos firewall, including web content categorization rules.",
+      "Installed, configured and upgraded hardware and software to keep IT systems running smoothly.",
+      "Documented IT processes, configurations and troubleshooting steps for the team.",
     ],
   },
 ];
@@ -138,61 +163,61 @@ export const projects = [
     title: "OroTracker.com",
     role: "Project Leader",
     category: "Go",
-    tags: ["Go", "Docker", "Kubernetes", "REST API"],
+    tags: ["Go", "Next.js", "MongoDB", "WebSockets", "Docker", "Kubernetes"],
     description:
-      "A web-based platform to track live gold rates. Complete backend setup, real-time API development, deployment using Docker and Kubernetes.",
+      "A web-based platform developed in Golang to track live gold rates. Complete backend setup, real-time API development, and deployment using Docker and Kubernetes.",
     detail:
-      "Led end-to-end development of a real-time gold rate tracking platform with secure REST APIs, database management, and production deployment on Kubernetes.",
+      "Led end-to-end development of a real-time gold rate tracking platform: database design, secure REST endpoints, WebSocket price streaming, and production deployment on Kubernetes.",
     github: "https://orotracker.com/",
   },
   {
     id: "skylink",
     title: "Skylink – Intelligent Call Management",
-    role: "Full-Stack, FreeSWITCH/SIP",
+    role: "Project Lead · Full Stack · FreeSWITCH/SIP",
     category: "Full-Stack",
-    tags: ["Go", "FreeSWITCH", "SIP", "React", "CRM"],
+    tags: ["Go", "Next.js", "FreeSWITCH", "MongoDB", "AWS"],
     description:
-      "Full-stack call management and lead automation platform for real estate companies with telephony infrastructure and CRM integrations.",
+      "Full-stack call management and lead automation platform for real estate companies, automating agent lead call initiation, recording and engagement.",
     detail:
-      "Built telephony infrastructure with FreeSWITCH and SIP Trunk for real-time, high-volume call routing/recording. Integrated WhatsApp, Mailchimp, ElevenLabs (AI voice), OpenAI, TikTok, Facebook, and Bitrix CRM.",
-    github: "", 
+      "Built the telephony infrastructure with FreeSWITCH and SIP trunks for real-time call routing and recording. Integrated WhatsApp, Mailchimp, ElevenLabs (AI voice), OpenAI, TikTok, Facebook and Bitrix CRM, automating the full lead lifecycle from social media capture to follow-up and CRM sync.",
+    github: "https://skyos.me", 
   },
   {
     id: "mailavail",
     title: "MailAvail – Email Verification Platform",
-    role: "Go + DevOps",
+    role: "Project Lead · Go + DevOps",
     category: "DevOps",
-    tags: ["Go", "Kubernetes", "CI/CD", "Queue"],
+    tags: ["Go", "GraphQL", "Next.js", "Kubernetes", "GitHub Actions", "NSQ"],
     description:
-      "Designed deployment specs and Kubernetes manifests for a distributed email outbound verification system.",
+      "Led and developed an email verification platform, wrote its Kubernetes manifests, and set up CI/CD for automated rollout.",
     detail:
-      "Queue-based processing and CI/CD integration for automated rollout of a distributed email verification system.",
-    github: "", 
+      "Built queue-based processing for outbound verification with NSQ, containerized services with Docker, and automated deployments to Kubernetes through GitHub Actions CI/CD.",
+    github: "https://mailavail.org", 
   },
   {
     id: "chat-app",
     title: "Chat Application",
     role: "Go",
     category: "Go",
-    tags: ["Go", "WebSockets", "Concurrency"],
+    tags: ["Go", "WebSockets", "Goroutines", "Channels"],
     description:
       "WebSocket-based real-time chatroom with concurrent messaging support, showcasing Go's concurrency model.",
     detail:
       "Demonstrates goroutines, channels, and WebSocket handling for real-time bidirectional communication.",
     github: "https://github.com/MalikSaddique/chat_application_go",
   },
-  {
-    id: "file-analyzer",
-    title: "File Analyzer Tool",
-    role: "Go",
-    category: "Go",
-    tags: ["Go", "CLI", "Goroutines"],
-    description:
-      "Command-line app to parse and analyze large files efficiently using goroutines and memory optimization.",
-    detail:
-      "Optimized for large file processing with concurrent goroutine workers and memory-efficient streaming.",
-    github: "https://github.com/MalikSaddique/go_learning", 
-  },
+  // {
+  //   id: "file-analyzer",
+  //   title: "File Analyzer Tool",
+  //   role: "Go",
+  //   category: "Go",
+  //   tags: ["Go", "CLI", "Goroutines"],
+  //   description:
+  //     "Command-line app to parse and analyze large files efficiently using goroutines and memory optimization.",
+  //   detail:
+  //     "Optimized for large file processing with concurrent goroutine workers and memory-efficient streaming.",
+  //   github: "https://github.com/MalikSaddique/go_learning", 
+  // },
 ];
 
 export const education = {
@@ -226,7 +251,8 @@ export const certifications = [
     title: "IOT Based Project Competition",
     issuer: "UET Taxila (GetInnovative)",
     date: "May 29, 2024",
-    description: "Competitive IoT project showcase and innovation challenge.",
+    description:
+      "Competed against top final-year projects from different universities.",
     icon: "trophy",
   },
   {
@@ -253,15 +279,21 @@ export const navLinks = [
 
 export const marqueeTech = [
   "Go",
+  "Next.js",
   "React",
+  "GraphQL",
   "Docker",
   "Kubernetes",
+  "AWS",
+  "GitHub Actions",
   "PostgreSQL",
   "MongoDB",
   "Redis",
+  "Kafka",
+  "NSQ",
+  "Grafana",
   "WebSockets",
-  "CI/CD",
-  "Git",
+  "FreeSWITCH",
   "Python",
   "C++",
   "Linux",

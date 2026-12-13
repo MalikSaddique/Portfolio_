@@ -12,6 +12,7 @@ import {
   CheckCircle,
   Loader2,
 } from "lucide-react";
+import { SiUpwork } from "react-icons/si";
 import { personalInfo } from "@/data/portfolio";
 import SectionHeading from "@/components/ui/SectionHeading";
 
@@ -26,13 +27,18 @@ export default function Contact() {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
+  // Go backend URL (falls back to Next.js API route for dev)
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL
+    ? `${process.env.NEXT_PUBLIC_API_URL}/api/v1/contact`
+    : "/api/contact";
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setStatus("loading");
     setErrorMsg("");
 
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(apiUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
@@ -180,6 +186,7 @@ export default function Contact() {
               {[
                 { icon: Github, href: personalInfo.github, label: "GitHub" },
                 { icon: Linkedin, href: personalInfo.linkedin, label: "LinkedIn" },
+                { icon: SiUpwork, href: personalInfo.upwork, label: "Upwork" },
                 { icon: Mail, href: `mailto:${personalInfo.email}`, label: "Email" },
               ].map(({ icon: Icon, href, label }) => (
                 <motion.a

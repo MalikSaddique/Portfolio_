@@ -5,7 +5,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
-import { ChevronLeft, ChevronRight, RotateCcw, ExternalLink } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  RotateCcw,
+  ExternalLink,
+  Github,
+} from "lucide-react";
 import { projects } from "@/data/portfolio";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/utils";
@@ -14,7 +20,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 
-const filters = ["All", "Go", "Full-Stack", "DevOps", "C++"];
+const filters = ["All", ...new Set(projects.map((p) => p.category))];
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState("All");
@@ -87,7 +93,7 @@ export default function Projects() {
               onSwiper={(swiper) => {
                 swiperRef.current = swiper;
               }}
-              className="projects-swiper pb-14"
+              className="projects-swiper !pb-14"
               breakpoints={{
                 640: {
                   slidesPerView: Math.min(filteredProjects.length, 2),
@@ -133,7 +139,7 @@ export default function Projects() {
                         <p className="mt-1 text-xs text-accent-cyan sm:text-sm">
                           {project.role}
                         </p>
-                        <p className="mt-3 flex-1 text-sm leading-relaxed text-muted sm:mt-4">
+                        <p className="mt-3 line-clamp-5 flex-1 text-sm leading-relaxed text-muted sm:mt-4">
                           {project.description}
                         </p>
                         <div className="mt-3 flex flex-wrap items-center gap-3 sm:mt-4 sm:gap-4">
@@ -155,8 +161,17 @@ export default function Projects() {
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-2 rounded-lg bg-accent-blue/10 px-3 py-1.5 text-sm font-medium text-accent-cyan transition-colors hover:bg-accent-blue/20 hover:text-foreground"
                             >
-                              <ExternalLink size={14} />
-                              Visit
+                              {project.github.includes("github.com") ? (
+                                <>
+                                  <Github size={14} />
+                                  Source Code
+                                </>
+                              ) : (
+                                <>
+                                  <ExternalLink size={14} />
+                                  Live Site
+                                </>
+                              )}
                             </a>
                           )}
                         </div>
@@ -173,7 +188,7 @@ export default function Projects() {
                         <h3 className="font-heading text-lg font-bold text-foreground sm:text-xl">
                           {project.title}
                         </h3>
-                        <p className="mt-3 flex-1 text-sm leading-relaxed text-muted sm:mt-4">
+                        <p className="mt-3 flex-1 overflow-y-auto pr-1 text-sm leading-relaxed text-muted sm:mt-4">
                           {project.detail}
                         </p>
                         <button
