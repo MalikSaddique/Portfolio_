@@ -1,6 +1,7 @@
 "use client";
 
 import { Github, Linkedin, Mail, Container } from "lucide-react";
+import { SiUpwork } from "react-icons/si";
 import { personalInfo, navLinks } from "@/data/portfolio";
 
 export default function Footer() {
@@ -55,6 +56,11 @@ export default function Footer() {
                   icon: Linkedin,
                   href: personalInfo.linkedin,
                   label: "LinkedIn",
+                },
+                {
+                  icon: SiUpwork,
+                  href: personalInfo.upwork,
+                  label: "Upwork",
                 },
                 {
                   icon: Mail,

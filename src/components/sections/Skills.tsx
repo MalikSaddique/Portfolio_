@@ -10,6 +10,9 @@ import {
   GitBranch,
   Wrench,
   ClipboardList,
+  Cpu,
+  Activity,
+  PhoneCall,
 } from "lucide-react";
 import { skills, marqueeTech } from "@/data/portfolio";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -23,6 +26,9 @@ const iconMap: Record<string, React.ElementType> = {
   git: GitBranch,
   tools: Wrench,
   project: ClipboardList,
+  backend: Cpu,
+  monitoring: Activity,
+  voip: PhoneCall,
 };
 
 export default function Skills() {
@@ -52,7 +58,7 @@ export default function Skills() {
           </div>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="flex flex-wrap justify-center gap-6">
           {skills.map((group, i) => {
             const Icon = iconMap[group.icon] || Code2;
             return (
@@ -63,7 +69,7 @@ export default function Skills() {
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ delay: i * 0.08, duration: 0.5 }}
                 whileHover={{ y: -6 }}
-                className="glass-card group p-6 transition-shadow hover:shadow-glow"
+                className="glass-card group flex w-full flex-col p-6 transition-shadow hover:shadow-glow sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]"
               >
                 <div className="mb-4 flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-blue/10 text-accent-cyan transition-colors group-hover:bg-accent-blue/20">
@@ -74,7 +80,7 @@ export default function Skills() {
                   </h3>
                 </div>
 
-                <div className="mb-4 flex flex-wrap gap-2">
+                <div className="mb-4 flex flex-1 flex-wrap content-start gap-2">
                   {group.items.map((item) => (
                     <span
                       key={item}

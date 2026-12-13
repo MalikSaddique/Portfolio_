@@ -22,16 +22,14 @@ export default function About() {
               {personalInfo.objective}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              {["Go", "React", "Kubernetes", "Docker", "PostgreSQL"].map(
-                (tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-full border border-accent-blue/30 bg-accent-blue/10 px-4 py-1.5 text-sm font-medium text-accent-cyan"
-                  >
-                    {tech}
-                  </span>
-                )
-              )}
+              {personalInfo.aboutTech.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-full border border-accent-blue/30 bg-accent-blue/10 px-4 py-1.5 text-sm font-medium text-accent-cyan"
+                >
+                  {tech}
+                </span>
+              ))}
             </div>
           </motion.div>
 
@@ -50,7 +48,7 @@ export default function About() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
                 whileHover={{ y: -4, scale: 1.02 }}
-                className="glass-card p-6 text-center"
+                className="glass-card flex flex-col items-center justify-center p-6 text-center"
               >
                 <Counter
                   end={stat.value}

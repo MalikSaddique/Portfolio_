@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Github, Linkedin, Mail, ChevronDown } from "lucide-react";
+import { SiUpwork } from "react-icons/si";
 import { personalInfo } from "@/data/portfolio";
 import ParticleNetwork from "@/components/ui/ParticleNetwork";
 
@@ -43,6 +44,7 @@ export default function Hero() {
   const socialLinks = [
     { icon: Github, href: personalInfo.github, label: "GitHub" },
     { icon: Linkedin, href: personalInfo.linkedin, label: "LinkedIn" },
+    { icon: SiUpwork, href: personalInfo.upwork, label: "Upwork" },
     {
       icon: Mail,
       href: `mailto:${personalInfo.email}`,

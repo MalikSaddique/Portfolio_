@@ -42,7 +42,10 @@ export default function Counter({
 
   if (text) {
     return (
-      <span ref={ref} className="gradient-text text-3xl font-bold md:text-4xl">
+      <span
+        ref={ref}
+        className="gradient-text text-lg font-bold leading-snug sm:text-xl md:text-2xl"
+      >
         {text}
       </span>
     );
