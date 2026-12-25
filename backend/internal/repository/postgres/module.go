@@ -2,10 +2,10 @@ package postgres
 
 import "github.com/jackc/pgx/v5/pgxpool"
 
-type UserRepository struct {
+type Repository struct {
 	db *pgxpool.Pool
 }
 
-func NewUserRepository(db *pgxpool.Pool) *UserRepository {
-	return &UserRepository{db: db}
+func NewRepository(db *pgxpool.Pool) *Repository {
+	return &Repository{db: db}
 }

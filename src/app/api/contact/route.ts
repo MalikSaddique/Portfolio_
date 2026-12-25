@@ -1,17 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
+import nodemailer from "nodemailer";
 
 /**
  * Contact form API route.
  *
- * Validates input and processes contact submissions.
- *
- * Email delivery options:
- * 1. Set RESEND_API_KEY env var to send via Resend (recommended for production)
- * 2. Set SMTP_* env vars for Nodemailer-style SMTP (not implemented here)
- * 3. Falls back to logging the submission (development mode)
- *
- * To enable Resend: npm install resend, uncomment the Resend block below,
- * and set RESEND_API_KEY + CONTACT_EMAIL in .env.local
+ * Validates input and emails the submission through Gmail SMTP.
+ * Requires SMTP_USER and SMTP_PASSWORD (a Gmail app password).
  */
 
 interface ContactBody {
@@ -48,32 +42,22 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const contactEmail =
-      process.env.CONTACT_EMAIL || "maliksaddique139@gmail.com";
-
-    // Log submission (always, for audit trail in dev)
-    console.log("[Contact Form Submission]", {
-      ...data,
-      timestamp: new Date().toISOString(),
+    const transporter = nodemailer.createTransport({
+      host: process.env.SMTP_HOST || "smtp.gmail.com",
+      port: Number(process.env.SMTP_PORT) || 587,
+      auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASSWORD,
+      },
     });
 
-    // Resend integration (uncomment when RESEND_API_KEY is set)
-    /*
-    if (process.env.RESEND_API_KEY) {
-      const { Resend } = await import("resend");
-      const resend = new Resend(process.env.RESEND_API_KEY);
-      await resend.emails.send({
-        from: "Portfolio Contact <onboarding@resend.dev>",
-        to: contactEmail,
-        replyTo: data.email,
-        subject: `Portfolio Contact from ${data.name}`,
-        text: `Name: ${data.name}\nEmail: ${data.email}\n\nMessage:\n${data.message}`,
-      });
-    }
-    */
-
-    // mailto fallback note: frontend could use mailto if API fails
-    // For now, we acknowledge successful validation + logging
+    await transporter.sendMail({
+      from: process.env.SMTP_USER,
+      to: process.env.CONTACT_EMAIL || "maliksaddique139@gmail.com",
+      replyTo: { name: data.name, address: data.email },
+      subject: `Portfolio contact from ${data.name}`,
+      text: `Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`,
+    });
 
     return NextResponse.json(
       {
@@ -82,7 +66,8 @@ export async function POST(request: NextRequest) {
       },
       { status: 200 }
     );
-  } catch {
+  } catch (err) {
+    console.error("[Contact] Failed to send email:", err);
     return NextResponse.json(
       { error: "Internal server error. Please try again later." },
       { status: 500 }
