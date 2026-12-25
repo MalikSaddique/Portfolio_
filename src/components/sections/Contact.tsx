@@ -47,7 +47,7 @@ export default function Contact() {
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.error || "Failed to send message");
+        throw new Error(data.error || data.message || "Failed to send message");
       }
 
       setStatus("success");

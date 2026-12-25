@@ -19,13 +19,12 @@ func main() {
 	if err != nil {
 		log.Fatalf("Unable to connect to database: %v", err)
 	}
-
-	userRepository := postgres.NewUserRepository(db)
-	userService := service.NewUserService(userRepository)
-	userHandler := handler.NewUserHandler(userService)
+	repo := postgres.NewRepository(db)
+	service := service.NewService(repo, &cfg.SMTP)
+	handler := handler.NewHandler(service)
 
 	e := echo.New()
-	httpserver.SetupRoutes(e, userHandler)
+	httpserver.SetupRoutes(e, handler, cfg.SMTP.RateLimit)
 
 	e.Logger.Fatal(e.Start(":" + cfg.Server.Port))
 }

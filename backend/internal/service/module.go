@@ -1,19 +1,18 @@
 package service
 
 import (
-	"context"
-
-	"github.com/MalikSaddique/Portfolio_/backend/internal/domain"
+	"github.com/MalikSaddique/Portfolio_/backend/internal/config"
+	"github.com/MalikSaddique/Portfolio_/backend/internal/repository/postgres"
 )
 
-type UserRepository interface {
-	GetByID(ctx context.Context, id int) (*domain.User, error)
+type Service struct {
+	repo *postgres.Repository
+	smtp *config.SMTPConfig
 }
 
-type UserService struct {
-	repo UserRepository
-}
-
-func NewUserService(repo UserRepository) *UserService {
-	return &UserService{repo: repo}
+func NewService(repo *postgres.Repository, cfg *config.SMTPConfig) *Service {
+	return &Service{
+		repo: repo,
+		smtp: cfg,
+	}
 }
